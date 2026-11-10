@@ -23,6 +23,11 @@ npm run sync:academy        # expects the website repo next to this one, or set 
 
 The script refuses to write the content if assessment answers, Interview Mode keys or lab checks would be included.
 
+The lessons are not in this repository (they are signed-in content on the website). `npm install` runs the sync: with
+the website repo next to this one it copies them; without it the app still builds, and the Academy says its lessons
+aren't included. Cloud builds use `.easignore`, so they upload the synced lessons. The interview question bank is
+public and is in the repo.
+
 ## Practice apps
 
 Four full flows, with the same test data and rules as the website's apps, so one scenario can be automated on both.

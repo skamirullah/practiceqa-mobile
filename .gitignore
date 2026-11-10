@@ -39,3 +39,6 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Academy lessons: synced from the website by `npm run sync:academy`, kept out of the public repo
+src/content/academy.json

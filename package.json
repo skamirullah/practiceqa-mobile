@@ -39,7 +39,8 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
-    "sync:academy": "node scripts/sync-academy.mjs"
+    "sync:academy": "node scripts/sync-academy.mjs",
+    "postinstall": "node scripts/sync-academy.mjs"
   },
   "private": true
 }

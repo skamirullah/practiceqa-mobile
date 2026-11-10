@@ -11,7 +11,7 @@
  * starter code, and the locator sandboxes (locator challenges open on the website instead).
  */
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -21,6 +21,16 @@ const app = resolve(here, "..");
 const web = resolve(process.env.PQA_WEB ?? join(app, "..", "practice-automation-app"));
 const out = join(app, "src", "content");
 mkdirSync(out, { recursive: true });
+
+// Without the website repo (a clone of the public app repo), keep any lessons already here, or
+// write an empty set so the app still builds: the Academy then says its lessons aren't included.
+if (!existsSync(join(web, "src/lib/academy/content.json"))) {
+  const dest = join(out, "academy.json");
+  const had = existsSync(dest);
+  if (!had) writeFileSync(dest, JSON.stringify({ tracks: [] }));
+  console.warn(`sync-academy: no website repo at ${web}; ${had ? "kept the lessons already in src/content" : "wrote an empty lesson set"}.`);
+  process.exit(0);
+}
 
 // ---- Academy lessons ----
 const content = JSON.parse(readFileSync(join(web, "src/lib/academy/content.json"), "utf8"));

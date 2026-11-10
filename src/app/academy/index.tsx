@@ -7,6 +7,24 @@ import type { Lang } from "@/lib/academy/types";
 import { colors, radius, space } from "@/theme";
 
 export default function AcademyHome() {
+  if (tracks.length === 0) return <NoLessons />;
+  return <Dashboard />;
+}
+
+/** A build made from the public source, without the website's lessons. */
+function NoLessons() {
+  return (
+    <Screen testID="academy-screen">
+      <Stack.Screen options={{ title: "Academy" }} />
+      <Card title="Lessons aren't included in this build">
+        <Text testID="academy-no-lessons" style={text.body}>The Academy lessons come from the PracticeQAAutomation website and aren&apos;t part of the public source. Read them on the website, or install the app from its releases.</Text>
+        <Button testID="open-academy-website" label="Open the Academy website" variant="outline" onPress={() => void Linking.openURL(`${WEBSITE}/academy`)} />
+      </Card>
+    </Screen>
+  );
+}
+
+function Dashboard() {
   const router = useRouter();
   const { lessons, langs } = academy.useStore();
   const xp = xpOf(lessons);
