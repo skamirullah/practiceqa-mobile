@@ -87,9 +87,29 @@ Every interactive element has a `testID` in kebab-case, like the website's `data
 
 | Tool | Android | iOS |
 | --- | --- | --- |
-| Appium (Java) | `By.id("login-username")` | `AppiumBy.accessibilityId("login-username")` |
-| Appium (Python) | `AppiumBy.ID, "login-username"` | `AppiumBy.ACCESSIBILITY_ID, "login-username"` |
+| Appium (Java) | `By.id("login-username")` (with the capability below) | `AppiumBy.accessibilityId("login-username")` |
+| Appium (Python) | `AppiumBy.ID, "login-username"` (with the capability below) | `AppiumBy.ACCESSIBILITY_ID, "login-username"` |
 | Maestro | `id: login-username` | `id: login-username` |
+
+**Appium on Android:** the UiAutomator2 driver adds the app's package to every `id`
+(`com.practiceqaautomation.mobile:id/login-username`), which React Native IDs don't have. Turn that off:
+
+```json
+{
+  "platformName": "Android",
+  "appium:automationName": "UiAutomator2",
+  "appium:app": "/path/to/PracticeQA-Mobile.apk",
+  "appium:disableIdLocatorAutocompletion": true
+}
+```
+
+Without it, `By.id` finds nothing. These work either way: `AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"login-username\")")`
+and `//*[@resource-id="login-username"]`. Android's accessibility id is the element's label (`~Open Nova Shop`), not its
+`testID`. For the webview, start Appium with `--allow-insecure uiautomator2:chromedriver_autodownload` and set
+`appium:chromedriverAutodownload` to `true`; the context is `WEBVIEW_com.practiceqaautomation.mobile`.
+
+Checked with Appium 3.9 and UiAutomator2 on Android 16: `By.id`, the Login flow, scoping inside a row, accessibility id
+and switching into the webview and back. The iOS column is not tested yet.
 
 On Android the `resource-id` is exactly the `testID`, with no package prefix (`login-username`, not
 `com.practiceqaautomation.mobile:id/login-username`). Rows and cards that tests search inside keep their children
