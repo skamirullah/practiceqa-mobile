@@ -1,0 +1,20 @@
+# Waits for elements that arrive late, without fixed sleeps. Run: maestro test .maestro/waits.yaml
+appId: com.practiceqaautomation.mobile
+---
+- openLink: practiceqa://reset
+- tapOn:
+    id: open-waits
+- tapOn:
+    id: show-delayed
+- extendedWaitUntil:
+    visible:
+      id: delayed-element
+    timeout: 7000
+- tapOn:
+    id: load-data
+- extendedWaitUntil:
+    visible:
+      id: loaded-content
+    timeout: 5000
+- assertNotVisible:
+    id: loading-spinner

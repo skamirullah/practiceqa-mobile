@@ -1,0 +1,17 @@
+# Logs in with the practice credentials. Run: maestro test .maestro/login.yaml
+appId: com.practiceqaautomation.mobile
+---
+- openLink: practiceqa://reset
+- tapOn:
+    id: open-login
+- tapOn:
+    id: login-username
+- inputText: student
+- tapOn:
+    id: login-password
+- inputText: Password123
+- tapOn:
+    id: login-submit
+- assertVisible:
+    id: login-success
+    text: ".*welcome, student!.*"

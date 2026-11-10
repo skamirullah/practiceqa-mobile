@@ -1,0 +1,25 @@
+# Locators that survive changing IDs and duplicate text. Run: maestro test .maestro/traps.yaml
+appId: com.practiceqaautomation.mobile
+---
+- openLink: practiceqa://reset
+- tapOn:
+    id: open-traps
+# The save button's ID changes on every tap: use its text instead.
+- tapOn: Save draft
+- tapOn: Save draft
+- assertVisible: "Saved 2 time\\(s\\).*"
+# Three "Remove" buttons: pick the one inside Bob's row.
+- tapOn:
+    text: Remove
+    childOf:
+      id: person-bob
+- assertVisible:
+    id: people-left
+    text: "Left: Alice, Carol"
+# The treasure is far below: scroll until it shows.
+- scrollUntilVisible:
+    element:
+      id: treasure
+- tapOn:
+    id: treasure
+- assertVisible: Treasure found!

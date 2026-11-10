@@ -1,0 +1,56 @@
+# Buys two items with a coupon, paying cash on delivery. Run: maestro test .maestro/shop.yaml
+appId: com.practiceqaautomation.mobile
+---
+- openLink: practiceqa://reset
+- tapOn:
+    id: open-app-shop
+- tapOn:
+    id: username
+- inputText: demo_user
+- tapOn:
+    id: password
+- inputText: Demo@123
+- tapOn:
+    id: login-button
+- tapOn:
+    id: add-to-cart-p8
+- tapOn:
+    id: add-to-cart-p1
+- assertVisible:
+    id: cart-badge
+    text: "2"
+- tapOn:
+    id: cart-link
+- tapOn:
+    id: coupon-input
+- inputText: SAVE10
+- tapOn:
+    id: apply-coupon
+- assertVisible:
+    id: coupon-message
+    text: "SAVE10 applied.*"
+- tapOn:
+    id: checkout
+- tapOn:
+    id: checkout-name
+- inputText: Asha Rao
+- tapOn:
+    id: checkout-address
+- inputText: 12 MG Road
+- tapOn:
+    id: checkout-city
+- inputText: Pune
+- tapOn:
+    id: checkout-zip
+- inputText: "411045"
+- tapOn:
+    id: payment-cod
+- scrollUntilVisible:
+    element:
+      id: place-order
+- tapOn:
+    id: place-order
+- extendedWaitUntil:
+    visible:
+      id: order-id
+    timeout: 5000

@@ -1,0 +1,20 @@
+# Deep link with a code, and a location permission granted up front. Run: maestro test .maestro/system.yaml
+appId: com.practiceqaautomation.mobile
+---
+- launchApp:
+    permissions:
+      location: allow
+- openLink: practiceqa://system?code=HELLO
+- assertVisible:
+    id: deep-link-code
+    text: "Deep link code: HELLO"
+- assertVisible:
+    id: perm-location-status
+    text: granted
+- tapOn:
+    id: copy-coupon
+- tapOn:
+    id: paste-clipboard
+- assertVisible:
+    id: paste-target
+    text: SAVE10
