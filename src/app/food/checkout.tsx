@@ -19,7 +19,7 @@ export default function FoodCheckout() {
   const b = bill(cart, tip, applied);
 
   function applyPromo() {
-    const code = promo.trim().toUpperCase();
+    const code = promo.replace(/\s+/g, "").toUpperCase();
     if (code !== PROMO.code) return setPromoMsg({ ok: false, text: "Invalid coupon" });
     if (b.items < PROMO.minOrder) return setPromoMsg({ ok: false, text: `Add items worth ₹${PROMO.minOrder - b.items} more to use ${PROMO.code}` });
     setApplied(true);
@@ -50,7 +50,7 @@ export default function FoodCheckout() {
           const item = findItem(l.itemId)!;
           const extras = [item.custom?.sizes.find((s) => s.id === l.size)?.label, ...l.toppings.map((t) => item.custom?.toppings.find((x) => x.id === t)?.label)].filter(Boolean).join(", ");
           return (
-            <View key={l.key} testID={`food-line-${l.itemId}`} style={{ gap: space(1) }}>
+            <View key={l.key} testID={`food-line-${l.itemId}`} collapsable={false} style={{ gap: space(1) }}>
               <Row>
                 <View style={{ flex: 1 }}>
                   <Text style={text.strong}>{item.name}</Text>

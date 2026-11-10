@@ -68,11 +68,11 @@ function Permissions() {
   return (
     <Card title="Permissions">
       <Row>
-        <Text style={[text.body, { flex: 1 }]}>Camera: <Text testID="perm-camera-status" style={text.strong}>{camera?.status ?? "undetermined"}</Text></Text>
+        <View style={{ flex: 1, flexDirection: "row", gap: space(1) }}><Text style={text.body}>Camera:</Text><Text testID="perm-camera-status" style={text.strong}>{camera?.status ?? "undetermined"}</Text></View>
         <Button testID="perm-camera-request" label="Ask" variant="outline" onPress={() => void requestCamera()} />
       </Row>
       <Row>
-        <Text style={[text.body, { flex: 1 }]}>Location: <Text testID="perm-location-status" style={text.strong}>{location}</Text></Text>
+        <View style={{ flex: 1, flexDirection: "row", gap: space(1) }}><Text style={text.body}>Location:</Text><Text testID="perm-location-status" style={text.strong}>{location}</Text></View>
         <Button testID="perm-location-request" label="Ask" variant="outline" onPress={async () => setLocation((await Location.requestForegroundPermissionsAsync()).status)} />
       </Row>
       {location === "granted" ? (
@@ -83,7 +83,7 @@ function Permissions() {
         </View>
       ) : null}
       <Row>
-        <Text style={[text.body, { flex: 1 }]}>Notifications: <Text testID="perm-notifications-status" style={text.strong}>{notify}</Text></Text>
+        <View style={{ flex: 1, flexDirection: "row", gap: space(1) }}><Text style={text.body}>Notifications:</Text><Text testID="perm-notifications-status" style={text.strong}>{notify}</Text></View>
         <Button testID="perm-notifications-request" label="Ask" variant="outline" disabled={!notificationsSupported} onPress={async () => setNotify((await Notifications.requestPermissionsAsync()).status)} />
       </Row>
     </Card>

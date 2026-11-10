@@ -41,7 +41,7 @@ export default function Menu() {
           const qty = qtyOf(m.id);
           const plainLine = cart.find((l) => l.key === `${m.id}|`);
           return (
-            <View testID={`menu-item-${m.id}`} style={styles.item}>
+            <View testID={`menu-item-${m.id}`} collapsable={false} style={styles.item}>
               <View style={{ flex: 1, gap: 2 }}>
                 <Text style={text.strong}>{m.veg ? "🟢" : "🔴"} {m.name}{m.bestseller ? "  ⭐ Bestseller" : ""}</Text>
                 <Text style={text.muted}>{m.desc}</Text>

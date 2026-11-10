@@ -24,7 +24,7 @@ export default function BankDashboard() {
 
       <Card title="Recent transactions">
         {txns.slice(0, 8).map((t) => (
-          <View key={t.id} testID={`txn-${t.ref}`} style={{ paddingVertical: space(2), borderBottomWidth: 1, borderBottomColor: colors.border }}>
+          <View key={t.id} testID={`txn-${t.ref}`} collapsable={false} style={{ paddingVertical: space(2), borderBottomWidth: 1, borderBottomColor: colors.border }}>
             <Row>
               <View style={{ flex: 1 }}>
                 <Text style={text.body}>{t.description}</Text>

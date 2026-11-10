@@ -28,7 +28,8 @@ export function Intro({ children }: { children: React.ReactNode }) {
 
 export function Card({ children, title, testID }: { children: React.ReactNode; title?: string; testID?: string }) {
   return (
-    <View testID={testID} style={styles.card}>
+    // collapsable={false}: Android would otherwise flatten this view, and its children would no longer be inside it for a test.
+    <View testID={testID} collapsable={false} style={styles.card}>
       {title ? <Text accessibilityRole="header" style={styles.cardTitle}>{title}</Text> : null}
       {children}
     </View>

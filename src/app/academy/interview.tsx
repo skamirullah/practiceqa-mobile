@@ -53,7 +53,7 @@ export default function InterviewBank() {
         renderItem={({ item: x }) => {
           const expanded = open === x.id;
           return (
-            <View testID={`question-${x.id}`} style={styles.card}>
+            <View testID={`question-${x.id}`} collapsable={false} style={styles.card}>
               <Pressable testID={`question-${x.id}-toggle`} accessibilityRole="button" accessibilityState={{ expanded }} accessibilityLabel={x.q} onPress={() => setOpen(expanded ? null : x.id)}>
                 <Text style={text.muted}>{bank.tracks[x.track] ?? x.track} · {x.level} · {bank.kinds[x.kind] ?? x.kind}{known[x.id] ? " · ✓ known" : ""}</Text>
                 <Text style={text.strong}>{x.q}</Text>

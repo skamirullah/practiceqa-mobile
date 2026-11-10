@@ -2,6 +2,10 @@
 appId: com.practiceqaautomation.mobile
 ---
 - openLink: practiceqa://reset
+# The practice screens are below the apps on the home screen: scroll to them first.
+- scrollUntilVisible:
+    element:
+      id: open-traps
 - tapOn:
     id: open-traps
 # The save button's ID changes on every tap: use its text instead.

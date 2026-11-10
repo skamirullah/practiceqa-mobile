@@ -69,6 +69,15 @@ npx eas-cli@latest build --profile practice --platform android   # an .apk for e
 npx eas-cli@latest build --profile practice --platform ios       # a simulator .app (zipped)
 ```
 
+Or build the Android app on your own machine (JDK 17 and the Android SDK; tested on an Android 16 emulator):
+
+```bash
+npx expo prebuild --platform android
+cd android && ./gradlew assembleRelease            # android/app/build/outputs/apk/release/app-release.apk
+adb install -r app/build/outputs/apk/release/app-release.apk
+maestro test ../.maestro/                          # all five flows pass on Android 16
+```
+
 App ID on both platforms: `com.practiceqaautomation.mobile`.
 
 ## Locating elements
@@ -82,6 +91,10 @@ Every interactive element has a `testID` in kebab-case, like the website's `data
 | Appium (Python) | `AppiumBy.ID, "login-username"` | `AppiumBy.ACCESSIBILITY_ID, "login-username"` |
 | Maestro | `id: login-username` | `id: login-username` |
 
+On Android the `resource-id` is exactly the `testID`, with no package prefix (`login-username`, not
+`com.practiceqaautomation.mobile:id/login-username`). Rows and cards that tests search inside keep their children
+in the Android tree (`collapsable={false}`), so "the Remove button inside Bob's row" works there too.
+
 ## System features on simulators and emulators
 
 - Permissions: grant or deny from the dialog, or up front (Appium `autoGrantPermissions`, Maestro `launchApp: permissions`).
@@ -90,6 +103,12 @@ Every interactive element has a `testID` in kebab-case, like the website's `data
 - Notification: tap **Notify me in 5 seconds**, background the app, open the notification shade and tap it. The app opens on the System screen.
 
 The camera, location and Face ID prompts explain that nothing is stored or sent.
+
+Android notes:
+
+- Notifications report `denied` until the app has asked once (Android 13 and later); camera and location report `undetermined`.
+- Maestro's `launchApp` grants every permission unless you say otherwise. Use `permissions: { all: unset }` to see the real prompts.
+- Many elements are below the fold. Maestro and Appium don't scroll for you: use `scrollUntilVisible` (or a UiScrollable) first, and hide the keyboard before tapping a button under it.
 
 ## Clean state between tests
 

@@ -2,6 +2,10 @@
 appId: com.practiceqaautomation.mobile
 ---
 - openLink: practiceqa://reset
+# The practice screens are below the apps on the home screen: scroll to them first.
+- scrollUntilVisible:
+    element:
+      id: open-waits
 - tapOn:
     id: open-waits
 - tapOn:

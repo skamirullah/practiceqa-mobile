@@ -81,7 +81,10 @@ export default function Forms() {
         </Pressable>
         {errors.country ? <Text testID="form-country-error" style={text.error}>{errors.country}</Text> : null}
 
-        <Text style={styles.label}>Years of experience: <Text testID="form-years-value">{years}</Text></Text>
+        <Row gap={1}>
+          <Text style={styles.label}>Years of experience:</Text>
+          <Text testID="form-years-value" style={styles.label}>{years}</Text>
+        </Row>
         <Slider testID="form-years" accessibilityLabel="Years of experience" minimumValue={0} maximumValue={15} step={1} value={years} onValueChange={setYears}
           minimumTrackTintColor={colors.brand} maximumTrackTintColor={colors.border} thumbTintColor={colors.brandLight} />
 

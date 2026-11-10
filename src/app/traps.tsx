@@ -41,7 +41,7 @@ export default function Traps() {
       <Card title="3. The same text three times">
         <Text style={text.muted}>Every row has a &quot;Remove&quot; button. Remove Bob&apos;s only, by finding his row first.</Text>
         {PEOPLE.filter((p) => !removed.includes(p)).map((p) => (
-          <View key={p} testID={`person-${p.toLowerCase()}`} style={styles.person}>
+          <View key={p} testID={`person-${p.toLowerCase()}`} collapsable={false} style={styles.person}>
             <Text style={[text.strong, { flex: 1 }]}>{p}</Text>
             <Pressable accessibilityRole="button" onPress={() => setRemoved((r) => [...r, p])} style={styles.small}>
               <Text style={{ color: colors.brandLight, fontWeight: "700" }}>Remove</Text>

@@ -15,7 +15,7 @@ export default function Cart() {
 
   // The same checks and wording as the website's cart.
   function apply() {
-    const c = code.trim().toUpperCase();
+    const c = code.replace(/\s+/g, "").toUpperCase();
     if (!c) return setMessage({ ok: false, text: "Enter a coupon code" });
     if (!COUPONS[c]) return setMessage({ ok: false, text: `“${c}” is not a valid coupon` });
     if (COUPONS[c].apply(totals.subtotal) === 0) return setMessage({ ok: false, text: `${c} needs a subtotal of at least $100` });
@@ -44,7 +44,7 @@ export default function Cart() {
         if (!p) return null;
         const key = `${l.id}-${l.color.toLowerCase()}`;
         return (
-          <View key={key} testID={`cart-line-${key}`} style={{ backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1, borderRadius: 16, padding: space(4), gap: space(2) }}>
+          <View key={key} testID={`cart-line-${key}`} collapsable={false} style={{ backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1, borderRadius: 16, padding: space(4), gap: space(2) }}>
             <Row>
               <Text style={{ fontSize: 28 }}>{p.emoji}</Text>
               <View style={{ flex: 1 }}>

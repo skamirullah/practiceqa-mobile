@@ -12,8 +12,16 @@ appId: com.practiceqaautomation.mobile
 - inputText: Demo@123
 - tapOn:
     id: login-button
+# Stride Running Shoes is further down the list, the headphones are at the top.
+- scrollUntilVisible:
+    element:
+      id: add-to-cart-p8
 - tapOn:
     id: add-to-cart-p8
+- scrollUntilVisible:
+    element:
+      id: add-to-cart-p1
+    direction: UP
 - tapOn:
     id: add-to-cart-p1
 - assertVisible:
@@ -24,11 +32,16 @@ appId: com.practiceqaautomation.mobile
 - tapOn:
     id: coupon-input
 - inputText: SAVE10
+# The keyboard covers the Apply button.
+- hideKeyboard
 - tapOn:
     id: apply-coupon
 - assertVisible:
     id: coupon-message
     text: "SAVE10 applied.*"
+- scrollUntilVisible:
+    element:
+      id: checkout
 - tapOn:
     id: checkout
 - tapOn:
@@ -43,6 +56,10 @@ appId: com.practiceqaautomation.mobile
 - tapOn:
     id: checkout-zip
 - inputText: "411045"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: payment-cod
 - tapOn:
     id: payment-cod
 - scrollUntilVisible:

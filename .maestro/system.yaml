@@ -4,6 +4,9 @@ appId: com.practiceqaautomation.mobile
 - launchApp:
     permissions:
       location: allow
+# Wait until the app is up: a link sent while it is still starting can be missed.
+- assertVisible:
+    id: home-title
 - openLink: practiceqa://system?code=HELLO
 - assertVisible:
     id: deep-link-code
@@ -11,6 +14,9 @@ appId: com.practiceqaautomation.mobile
 - assertVisible:
     id: perm-location-status
     text: granted
+- scrollUntilVisible:
+    element:
+      id: copy-coupon
 - tapOn:
     id: copy-coupon
 - tapOn:
