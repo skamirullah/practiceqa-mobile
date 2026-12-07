@@ -42,3 +42,6 @@ yarn-error.*
 
 
 # .easignore replaces .gitignore for cloud builds: the Academy lessons are left in, so builds include them.
+
+# Academy lessons: signed-in content on the website, never uploaded to cloud builds
+src/content/academy.json

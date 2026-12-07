@@ -11,13 +11,13 @@ export default function AcademyHome() {
   return <Dashboard />;
 }
 
-/** A build made from the public source, without the website's lessons. */
+/** A build without the website's lessons: every public release, and any build from the public source. */
 function NoLessons() {
   return (
     <Screen testID="academy-screen">
       <Stack.Screen options={{ title: "Academy" }} />
-      <Card title="Lessons aren't included in this build">
-        <Text testID="academy-no-lessons" style={text.body}>The Academy lessons come from the PracticeQAAutomation website and aren&apos;t part of the public source. Read them on the website, or install the app from its releases.</Text>
+      <Card title="The lessons are on the website">
+        <Text testID="academy-no-lessons" style={text.body}>The Academy&apos;s lessons, challenges and certificates are on the PracticeQAAutomation website. Sign in there to read them and keep your progress.</Text>
         <Button testID="open-academy-website" label="Open the Academy website" variant="outline" onPress={() => void Linking.openURL(`${WEBSITE}/academy`)} />
       </Card>
     </Screen>

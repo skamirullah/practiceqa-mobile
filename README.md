@@ -8,25 +8,18 @@ Built with Expo (SDK 58) and React Native, so the controls are native: `testID` 
 
 ## Academy
 
-The website's Selenium, Playwright and Cypress lessons (127 lessons in five languages) with their challenges, plus the
-public interview question bank (502 questions), bundled so they work offline. Progress, XP, levels and streaks follow
-the website's rules but stay on the device for now.
+The Academy's lessons are signed-in content on the website, so the app doesn't include them: released builds and
+builds from this repository show a link to the website's Academy instead. The public interview question bank
+(502 questions) is in the repo and works offline.
 
-Labs, Interview Mode, the final assessment and certificates stay on the website: they are marked on its server, and
-their answers must not ship inside an app anyone can unpack. Locator challenges open the website's Locator Playground.
-
-Update the lessons after they change on the website:
+For local development only, `npm install` (or `npm run sync:academy`) copies the lessons from the website repo when
+it sits next to this one, or from `PQA_WEB=/path/to/it`. The script refuses to write the content if assessment
+answers, Interview Mode keys or lab checks would be included. The lessons are git-ignored and listed in `.easignore`,
+so neither the repository nor a cloud build gets them. Make a build to share with `PQA_NO_LESSONS=1`:
 
 ```bash
-npm run sync:academy        # expects the website repo next to this one, or set PQA_WEB=/path/to/it
+PQA_NO_LESSONS=1 npm run sync:academy   # writes an empty lesson set
 ```
-
-The script refuses to write the content if assessment answers, Interview Mode keys or lab checks would be included.
-
-The lessons are not in this repository (they are signed-in content on the website). `npm install` runs the sync: with
-the website repo next to this one it copies them; without it the app still builds, and the Academy says its lessons
-aren't included. Cloud builds use `.easignore`, so they upload the synced lessons. The interview question bank is
-public and is in the repo.
 
 ## Practice apps
 

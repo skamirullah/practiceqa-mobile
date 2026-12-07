@@ -5,6 +5,7 @@
  *
  *   node scripts/sync-academy.mjs            # website repo next to this one
  *   PQA_WEB=/path/to/practice-automation-app node scripts/sync-academy.mjs
+ *   PQA_NO_LESSONS=1 node scripts/sync-academy.mjs   # an empty lesson set, for a build anyone can download
  *
  * Left out on purpose — these are marked on the website's server and must not ship in an app
  * anyone can unpack: final-assessment questions, Interview Mode answer keys, lab checks and
@@ -21,6 +22,13 @@ const app = resolve(here, "..");
 const web = resolve(process.env.PQA_WEB ?? join(app, "..", "practice-automation-app"));
 const out = join(app, "src", "content");
 mkdirSync(out, { recursive: true });
+
+// Builds for a public release leave the lessons out: they are signed-in content on the website.
+if (process.env.PQA_NO_LESSONS === "1") {
+  writeFileSync(join(out, "academy.json"), JSON.stringify({ tracks: [] }));
+  console.warn("sync-academy: PQA_NO_LESSONS=1, wrote an empty lesson set.");
+  process.exit(0);
+}
 
 // Without the website repo (a clone of the public app repo), keep any lessons already here, or
 // write an empty set so the app still builds: the Academy then says its lessons aren't included.
